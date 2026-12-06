@@ -281,13 +281,13 @@ Name the timestamp column `snapshot_timestamp`. */
 --QUERY 9
 DROP TABLE IF EXISTS product_units;
 
-CREATE TABLE products_units AS 
+CREATE TABLE product_units AS 
 	SELECT *,
 			CURRENT_TIMESTAMP AS snapshot_timestamp
 	FROM product
 	where product_qty_type = 'unit';
 
-SELECT * FROM products_units;
+SELECT * FROM product_units;
 
 
 --END QUERY
@@ -297,13 +297,13 @@ SELECT * FROM products_units;
 This can be any product you desire (e.g. add another record for Apple Pie). */
 --QUERY 10
 
-INSERT INTO products_units
+INSERT INTO product_units
 	SELECT *,
 		CURRENT_TIMESTAMP AS snapshot_timestamp
 	FROM product
 	WHERE product_name = 'Apple Pie';
 
-SELECT * FROM products_units
+SELECT * FROM product_units
 ORDER BY product_id;
 
 
@@ -316,15 +316,15 @@ ORDER BY product_id;
 HINT: If you don't specify a WHERE clause, you are going to have a bad time.*/
 --QUERY 11
 
-DELETE FROM products_units
+DELETE FROM product_units
 WHERE product_name = 'Apple Pie'
 AND ROWID = (
 		SELECT MIN(ROWID)
-		FROM products_units
+		FROM product_units
 		WHERE product_name = 'Apple Pie'
 );	
 
-SELECT * FROM products_units
+SELECT * FROM product_units
 ORDER BY product_id;
 	
 
@@ -350,25 +350,25 @@ Finally, make sure you have a WHERE statement to update the right row,
 When you have all of these components, you can run the update statement. */
 --QUERY 12
 
-ALTER TABLE products_units
+ALTER TABLE product_units
 ADD current_quantity INT;
 
-UPDATE products_units
+UPDATE product_units
 SET current_quantity = coalesce (
 	(
 		SELECT quantity
 		FROM vendor_inventory
-		WHERE vendor_inventory.product_id= products_units.product_id
+		WHERE vendor_inventory.product_id= product_units.product_id
 		ORDER BY market_date DESC, ROWID DESC
 		LIMIT 1
 ),0
 );
 
-SELECT * FROM products_units;
+SELECT * FROM product_units;
 
 	
 
-SELECT * FROM products_units
+
 
 
 --END QUERY
