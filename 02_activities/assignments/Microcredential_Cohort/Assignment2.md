@@ -58,6 +58,15 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 
 ```
 Your answer...
+
+Architectural Solution - 1 : To overwrite changes 
+
+Overwriting exiting records is characteristic of Slowly Changing Dimension (SCD) Type 1. Since the previous values are overwritten and historical changes are not retained, it is advisable to include an additional column "Updated_datetime" in the CUSTOMER_ADDRESS table to capture the date and time when the customer's details were last updated. This provides a way to track when changes occured, even though the previous values are not preserved.
+
+Architectural Solution - 2 : To retain changes 
+
+Retaining the records is a characterictic of Slowly Changing Dimension (SCD) Type 2. Unlike SCD Type 1, SCD Type 2 preserves historical records by creating a new row whenever a customer's address changes, rather than overwriting the existing record. For the CUSTOMER_ADDRESS table, it is advisable to include additional columns such as Start_Date, End_Date & IsCurrent to track when each address was valid and identify the Customer's current address. This allows us to maintain a complete history of address changes over time.
+
 ```
 
 ***
