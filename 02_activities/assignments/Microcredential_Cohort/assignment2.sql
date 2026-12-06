@@ -167,7 +167,7 @@ SELECT *
 FROM product
 WHERE product_size REGEXP '[0-9]';
 
--- Filtering query 5
+/*-- Filtering query 5
 SELECT product_name,
 		NULLIF(
 			TRIM(
@@ -178,7 +178,7 @@ SELECT product_name,
 			''
 		) AS description
 FROM product
-WHERE product_size REGEXP '[0-9]';
+WHERE product_size REGEXP '[0-9]';*/
 
 --END QUERY
 
@@ -322,10 +322,10 @@ AND ROWID = (
 		SELECT MIN(ROWID)
 		FROM products_units
 		WHERE product_name = 'Apple Pie'
-)	
+);	
 
 SELECT * FROM products_units
-ORDER BY product_id
+ORDER BY product_id;
 	
 
 
